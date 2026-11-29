@@ -41,6 +41,11 @@ public partial class TgTranslatorContext : DbContext
                 .HasColumnName("languages")
                 .HasDefaultValueSql("ARRAY['en']::text[]");
 
+            entity.Property(e => e.IgnoredLanguages)
+                .IsRequired()
+                .HasColumnName("ignored_languages")
+                .HasDefaultValueSql("ARRAY[]::text[]");
+
             entity.Property(e => e.TranslationMode).HasColumnName("translation_mode");
             entity.Property(e => e.Delay).HasColumnName("delay");
             entity.Property(e => e.TranslateWithLinks).HasColumnName("translate_with_links").HasDefaultValue(true);

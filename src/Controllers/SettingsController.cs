@@ -28,6 +28,7 @@ public class SettingsController : ControllerBase
         {
             TranslationMode = TranslationMode.Auto,
             Languages = ["en"],
+            IgnoredLanguages = [],
             Delay = 0
         }
     };

@@ -132,6 +132,9 @@ public partial class TranslateHandler
             var targetCode = groupConfig.Languages[i];
             var translation = translations[i];
 
+            if (groupConfig.IgnoredLanguages.Contains(translation.DetectedLanguage, StringComparer.OrdinalIgnoreCase))
+                return null;
+
             var translatedText = translation.Text;
 
             if (translation.DetectedLanguage == targetCode || !TranslationHappened(originalText, translatedText))

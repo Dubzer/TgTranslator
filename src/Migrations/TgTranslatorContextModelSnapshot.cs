@@ -17,7 +17,7 @@ namespace TgTranslator.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.3")
+                .HasAnnotation("ProductVersion", "10.0.12")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -31,6 +31,13 @@ namespace TgTranslator.Migrations
                     b.Property<int>("Delay")
                         .HasColumnType("integer")
                         .HasColumnName("delay");
+
+                    b.PrimitiveCollection<string[]>("IgnoredLanguages")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text[]")
+                        .HasColumnName("ignored_languages")
+                        .HasDefaultValueSql("ARRAY[]::text[]");
 
                     b.PrimitiveCollection<string[]>("Languages")
                         .IsRequired()

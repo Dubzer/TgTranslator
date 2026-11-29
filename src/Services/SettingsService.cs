@@ -41,6 +41,7 @@ public class SettingsService
         {
             TranslationMode = group.TranslationMode,
             Languages = group.Languages.ToArray(),
+            IgnoredLanguages = group.IgnoredLanguages,
             Delay = group.Delay,
             TranslateWithLinks = group.TranslateWithLinks
         };
@@ -69,10 +70,12 @@ public class SettingsService
                     ?? await InitSettings(chatId);
 
         group.Languages = settings.Languages;
+        if (settings.IgnoredLanguages != null)
+            group.IgnoredLanguages = settings.IgnoredLanguages.Distinct().ToArray();
+
         group.Delay = settings.Delay;
         group.TranslateWithLinks = settings.TranslateWithLinks;
 
-        _databaseContext.Update(group);
         await _databaseContext.SaveChangesAsync();
 
         if (group.TranslationMode != settings.TranslationMode)

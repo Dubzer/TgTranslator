@@ -15,6 +15,8 @@ public record Settings
 
     public string[] Languages { get; init; }
 
+    public string[] IgnoredLanguages { get; init; }
+
     public int Delay { get; init; }
 
     public bool TranslateWithLinks { get; init; }
@@ -29,6 +31,7 @@ public class SettingsValidator : AbstractValidator<Settings>
         _languageCodes = new HashSet<string>(languages.Value.Select(x => x.Code)).ToFrozenSet();
 
         RuleForEach(x => x.Languages).Must(ValidateLanguage);
+        RuleForEach(x => x.IgnoredLanguages).Must(ValidateLanguage);
         RuleFor(x => x.Delay).Must(ValidateDelay);
     }
 

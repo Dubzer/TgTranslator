@@ -7,6 +7,7 @@ public partial class Group
 {
     public long GroupId { get; set; }
     public ICollection<string> Languages { get; set; }
+    public string[] IgnoredLanguages { get; set; } = [];
     public TranslationMode TranslationMode { get; set; }
     public int Delay { get; set; }
     public bool TranslateWithLinks { get; set; }
